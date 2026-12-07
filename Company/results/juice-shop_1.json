@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "suite_version": "1.0.0",
+  "repo": "/Users/michaelhe/Desktop/CSCode/Classes/CSE 208/3SEC/Company/juice-shop",
+  "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+  "feature_order": [
+    "critical_count",
+    "high_count",
+    "medium_count",
+    "low_count",
+    "exploitable_count",
+    "exposed_count",
+    "fixable_count",
+    "vulnerable_dependencies",
+    "direct_dependencies",
+    "transitive_dependencies",
+    "unpatched_dependencies",
+    "dependency_impact",
+    "secret_count",
+    "production_secret_count",
+    "high_risk_secret_count",
+    "remediated_secret_count",
+    "policy_pass_count",
+    "policy_fail_count",
+    "mandatory_fail_count",
+    "branch_protection_failures",
+    "ci_security_failures"
+  ],
+  "vector": [
+    24,
+    54,
+    88,
+    10,
+    0,
+    108,
+    124,
+    39,
+    11,
+    28,
+    4,
+    0.8349,
+    44,
+    11,
+    3,
+    10,
+    5,
+    6,
+    2,
+    0,
+    18
+  ],
+  "features": {
+    "critical_count": 24,
+    "high_count": 54,
+    "medium_count": 88,
+    "low_count": 10,
+    "exploitable_count": 0,
+    "exposed_count": 108,
+    "fixable_count": 124,
+    "vulnerable_dependencies": 39,
+    "direct_dependencies": 11,
+    "transitive_dependencies": 28,
+    "unpatched_dependencies": 4,
+    "dependency_impact": 0.8349,
+    "secret_count": 44,
+    "production_secret_count": 11,
+    "high_risk_secret_count": 3,
+    "remediated_secret_count": 10,
+    "policy_pass_count": 5,
+    "policy_fail_count": 6,
+    "mandatory_fail_count": 2,
+    "branch_protection_failures": 0,
+    "ci_security_failures": 18
+  },
+  "tool_status": {
+    "semgrep": {
+      "status": "ok",
+      "version": "1.188.0",
+      "seconds": 16.9
+    },
+    "trivy": {
+      "status": "ok",
+      "version": "Version: 0.77.0",
+      "seconds": 0.5
+    },
+    "osv-scanner": {
+      "status": "failed",
+      "detail": "osv-scanner produced no JSON: Scanning dir /Users/michaelhe/Desktop/CSCode/Classes/CSE 208/3SEC/Company/juice-shop\nStarting filesystem walk for root: /\nEnd status: 1 dirs visited, 1 inodes visited, 0 Extract calls, 104.125\u00b5s elapsed, 104\u00b5s wall time\nNo package sources found, --help for usage informa"
+    },
+    "checkov": {
+      "status": "failed",
+      "detail": "checkov exited 2: 14/libexec/lib/python3.15/site-packages/checkov/common/parsers/json/decoder.py\", line 169, in _scan_once\n    return parse_array((string, idx + 1), _scan_once)\n  File \"/opt/homebrew/Cellar/checkov/3.4.14/libexec/lib/python3.15/site-packages/checkov/common/parsers/json/decoder.py\", l"
+    },
+    "gitleaks": {
+      "status": "ok",
+      "version": "8.30.1",
+      "seconds": 20.4
+    },
+    "kev": {
+      "status": "ok",
+      "version": "",
+      "seconds": 0.7
+    },
+    "epss": {
+      "status": "ok",
+      "version": "",
+      "seconds": 0.1
+    },
+    "scorecard": {
+      "status": "skipped",
+      "detail": "no GITHUB_TOKEN set; skipping Scorecard"
+    },
+    "github-actions": {
+      "status": "ok",
+      "version": "",
+      "seconds": 3.8
+    }
+  },
+  "degraded_tools": [
+    "osv-scanner",
+    "checkov",
+    "scorecard"
+  ],
+  "policies": {
+    "P01": false,
+    "P02": false,
+    "P03": true,
+    "P04": true,
+    "P05": false,
+    "P07": true,
+    "P08": false,
+    "P09": false,
+    "P10": true,
+    "P11": true,
+    "P12": false
+  },
+  "policies_skipped": [
+    "P06"
+  ],
+  "ci_lint": [
+    [
+      "ci.yml",
+      "W1-missing-permissions"
+    ],
+    [
+      "ci.yml",
+      "W2-unpinned-actions"
+    ],
+    [
+      "codeql-analysis.yml",
+      "W2-unpinned-actions"
+    ],
+    [
+      "floating-dependency-compatibility.yml",
+      "W1-missing-permissions"
+    ],
+    [
+      "frontend-bundle-analysis.yml",
+      "W1-missing-permissions"
+    ],
+    [
+      "image_actions.yml",
+      "W1-missing-permissions"
+    ],
+    [
+      "image_actions.yml",
+      "W2-unpinned-actions"
+    ],
+    [
+      "lint-fixer.yml",
+      "W1-missing-permissions"
+    ],
+    [
+      "rebase.yml",
+      "W1-missing-permissions"
+    ],
+    [
+      "release.yml",
+      "W1-missing-permissions"
+    ],
+    [
+      "stale.yml",
+      "W1-missing-permissions"
+    ],
+    [
+      "update-challenges-ebook.yml",
+      "W1-missing-permissions"
+    ],
+    [
+      "update-challenges-www-legacy.yml",
+      "W1-missing-permissions"
+    ],
+    [
+      "update-challenges-www.yml",
+      "W1-missing-permissions"
+    ],
+    [
+      "update-news-www-legacy.yml",
+      "W1-missing-permissions"
+    ],
+    [
+      "update-news-www.yml",
+      "W1-missing-permissions"
+    ]
+  ],
+  "unknown_severity_dropped": true
+}

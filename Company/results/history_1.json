@@ -1,0 +1,569 @@
+{
+  "schema_version": 1,
+  "suite_version": "1.0.0",
+  "repo": "/Users/michaelhe/Desktop/CSCode/Classes/CSE 208/3SEC/Company/juice-shop",
+  "note": "Vulnerability data (OSV/Trivy databases, CISA KEV, EPSS) is current as of the run date, not the commit date. branch_protection_failures is not measured per commit (current-state only) and is 0.",
+  "feature_order": [
+    "critical_count",
+    "high_count",
+    "medium_count",
+    "low_count",
+    "exploitable_count",
+    "exposed_count",
+    "fixable_count",
+    "vulnerable_dependencies",
+    "direct_dependencies",
+    "transitive_dependencies",
+    "unpatched_dependencies",
+    "dependency_impact",
+    "secret_count",
+    "production_secret_count",
+    "high_risk_secret_count",
+    "remediated_secret_count",
+    "policy_pass_count",
+    "policy_fail_count",
+    "mandatory_fail_count",
+    "branch_protection_failures",
+    "ci_security_failures"
+  ],
+  "commits": [
+    {
+      "commit": "fbc02821d5b34b0acd322fef30c7acbefad116ca",
+      "date": "2026-05-14T22:04:31+02:00",
+      "timestamp": 1778789071,
+      "depth": 22997,
+      "subject": "Reencode owasp_promo video with newer encoder (H.265/HEVC)",
+      "vector": [
+        12,
+        1,
+        27,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.0,
+        34,
+        5,
+        1,
+        17,
+        6,
+        6,
+        3,
+        0,
+        14
+      ],
+      "features": {
+        "critical_count": 12,
+        "high_count": 1,
+        "medium_count": 27,
+        "low_count": 0,
+        "exploitable_count": 0,
+        "exposed_count": 4,
+        "fixable_count": 0,
+        "vulnerable_dependencies": 0,
+        "direct_dependencies": 0,
+        "transitive_dependencies": 0,
+        "unpatched_dependencies": 0,
+        "dependency_impact": 0.0,
+        "secret_count": 34,
+        "production_secret_count": 5,
+        "high_risk_secret_count": 1,
+        "remediated_secret_count": 17,
+        "policy_pass_count": 6,
+        "policy_fail_count": 6,
+        "mandatory_fail_count": 3,
+        "branch_protection_failures": 0,
+        "ci_security_failures": 14
+      },
+      "degraded_tools": [
+        "osv-scanner",
+        "epss",
+        "scorecard"
+      ],
+      "policies": {
+        "P01": false,
+        "P02": false,
+        "P03": true,
+        "P04": false,
+        "P05": true,
+        "P06": true,
+        "P07": true,
+        "P08": false,
+        "P09": false,
+        "P10": true,
+        "P11": true,
+        "P12": false
+      },
+      "ci_lint": [
+        [
+          "ci.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "ci.yml",
+          "W2-unpinned-actions"
+        ],
+        [
+          "codeql-analysis.yml",
+          "W2-unpinned-actions"
+        ],
+        [
+          "frontend-bundle-analysis.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "lint-fixer.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "rebase.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "release.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "stale.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "update-challenges-ebook.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "update-challenges-www-legacy.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "update-challenges-www.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "update-news-www-legacy.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "update-news-www.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "zap_scan.yml",
+          "W1-missing-permissions"
+        ]
+      ]
+    },
+    {
+      "commit": "27cccf771b9464bbeed28b408d64e4ef5cf71ec4",
+      "date": "2026-06-26T13:14:04+02:00",
+      "timestamp": 1782472444,
+      "depth": 23172,
+      "subject": "Remove GitPod references entirely",
+      "vector": [
+        12,
+        1,
+        30,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.0,
+        35,
+        5,
+        1,
+        17,
+        6,
+        6,
+        3,
+        0,
+        16
+      ],
+      "features": {
+        "critical_count": 12,
+        "high_count": 1,
+        "medium_count": 30,
+        "low_count": 0,
+        "exploitable_count": 0,
+        "exposed_count": 4,
+        "fixable_count": 0,
+        "vulnerable_dependencies": 0,
+        "direct_dependencies": 0,
+        "transitive_dependencies": 0,
+        "unpatched_dependencies": 0,
+        "dependency_impact": 0.0,
+        "secret_count": 35,
+        "production_secret_count": 5,
+        "high_risk_secret_count": 1,
+        "remediated_secret_count": 17,
+        "policy_pass_count": 6,
+        "policy_fail_count": 6,
+        "mandatory_fail_count": 3,
+        "branch_protection_failures": 0,
+        "ci_security_failures": 16
+      },
+      "degraded_tools": [
+        "osv-scanner",
+        "epss",
+        "scorecard"
+      ],
+      "policies": {
+        "P01": false,
+        "P02": false,
+        "P03": true,
+        "P04": false,
+        "P05": true,
+        "P06": true,
+        "P07": true,
+        "P08": false,
+        "P09": false,
+        "P10": true,
+        "P11": true,
+        "P12": false
+      },
+      "ci_lint": [
+        [
+          "ci.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "ci.yml",
+          "W2-unpinned-actions"
+        ],
+        [
+          "codeql-analysis.yml",
+          "W2-unpinned-actions"
+        ],
+        [
+          "frontend-bundle-analysis.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "image_actions.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "image_actions.yml",
+          "W2-unpinned-actions"
+        ],
+        [
+          "lint-fixer.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "rebase.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "release.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "stale.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "update-challenges-ebook.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "update-challenges-www-legacy.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "update-challenges-www.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "update-news-www-legacy.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "update-news-www.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "zap_scan.yml",
+          "W1-missing-permissions"
+        ]
+      ]
+    },
+    {
+      "commit": "e665f0f712391a278589936a17daf17821286740",
+      "date": "2026-10-19T02:02:51+02:00",
+      "timestamp": 1792368171,
+      "depth": 23601,
+      "subject": "Merge pull request #3690 from juice-shop/create-pull-request/patch",
+      "vector": [
+        12,
+        1,
+        121,
+        0,
+        0,
+        34,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.0,
+        44,
+        11,
+        3,
+        10,
+        6,
+        6,
+        3,
+        0,
+        15
+      ],
+      "features": {
+        "critical_count": 12,
+        "high_count": 1,
+        "medium_count": 121,
+        "low_count": 0,
+        "exploitable_count": 0,
+        "exposed_count": 34,
+        "fixable_count": 0,
+        "vulnerable_dependencies": 0,
+        "direct_dependencies": 0,
+        "transitive_dependencies": 0,
+        "unpatched_dependencies": 0,
+        "dependency_impact": 0.0,
+        "secret_count": 44,
+        "production_secret_count": 11,
+        "high_risk_secret_count": 3,
+        "remediated_secret_count": 10,
+        "policy_pass_count": 6,
+        "policy_fail_count": 6,
+        "mandatory_fail_count": 3,
+        "branch_protection_failures": 0,
+        "ci_security_failures": 15
+      },
+      "degraded_tools": [
+        "osv-scanner",
+        "epss",
+        "scorecard"
+      ],
+      "policies": {
+        "P01": false,
+        "P02": false,
+        "P03": true,
+        "P04": false,
+        "P05": true,
+        "P06": true,
+        "P07": true,
+        "P08": false,
+        "P09": false,
+        "P10": true,
+        "P11": true,
+        "P12": false
+      },
+      "ci_lint": [
+        [
+          "ci.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "ci.yml",
+          "W2-unpinned-actions"
+        ],
+        [
+          "codeql-analysis.yml",
+          "W2-unpinned-actions"
+        ],
+        [
+          "frontend-bundle-analysis.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "image_actions.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "image_actions.yml",
+          "W2-unpinned-actions"
+        ],
+        [
+          "lint-fixer.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "rebase.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "release.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "stale.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "update-challenges-ebook.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "update-challenges-www-legacy.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "update-challenges-www.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "update-news-www-legacy.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "update-news-www.yml",
+          "W1-missing-permissions"
+        ]
+      ]
+    },
+    {
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "date": "2026-11-28T22:27:39+00:00",
+      "timestamp": 1795904859,
+      "depth": 23964,
+      "subject": "\ud83d\udcf8 Update bundle analysis screenshot",
+      "vector": [
+        25,
+        92,
+        188,
+        10,
+        0,
+        201,
+        177,
+        52,
+        14,
+        38,
+        4,
+        0.8571,
+        44,
+        11,
+        3,
+        10,
+        6,
+        6,
+        2,
+        0,
+        16
+      ],
+      "features": {
+        "critical_count": 25,
+        "high_count": 92,
+        "medium_count": 188,
+        "low_count": 10,
+        "exploitable_count": 0,
+        "exposed_count": 201,
+        "fixable_count": 177,
+        "vulnerable_dependencies": 52,
+        "direct_dependencies": 14,
+        "transitive_dependencies": 38,
+        "unpatched_dependencies": 4,
+        "dependency_impact": 0.8571,
+        "secret_count": 44,
+        "production_secret_count": 11,
+        "high_risk_secret_count": 3,
+        "remediated_secret_count": 10,
+        "policy_pass_count": 6,
+        "policy_fail_count": 6,
+        "mandatory_fail_count": 2,
+        "branch_protection_failures": 0,
+        "ci_security_failures": 16
+      },
+      "degraded_tools": [
+        "scorecard"
+      ],
+      "policies": {
+        "P01": false,
+        "P02": false,
+        "P03": true,
+        "P04": true,
+        "P05": false,
+        "P06": true,
+        "P07": true,
+        "P08": false,
+        "P09": false,
+        "P10": true,
+        "P11": true,
+        "P12": false
+      },
+      "ci_lint": [
+        [
+          "ci.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "ci.yml",
+          "W2-unpinned-actions"
+        ],
+        [
+          "codeql-analysis.yml",
+          "W2-unpinned-actions"
+        ],
+        [
+          "floating-dependency-compatibility.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "frontend-bundle-analysis.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "image_actions.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "image_actions.yml",
+          "W2-unpinned-actions"
+        ],
+        [
+          "lint-fixer.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "rebase.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "release.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "stale.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "update-challenges-ebook.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "update-challenges-www-legacy.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "update-challenges-www.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "update-news-www-legacy.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "update-news-www.yml",
+          "W1-missing-permissions"
+        ]
+      ]
+    }
+  ]
+}

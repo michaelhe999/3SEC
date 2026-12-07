@@ -1,0 +1,33 @@
+# --- Target repos cloned for scanning (they have their own .git) ---
+Company/juice-shop/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# --- Tool caches / raw reports (may contain secrets) ---
+.semgrep/
+.trivy/
+*.sarif
+gitleaks-report*.json
+osv-report*.json
+
+# --- Secrets and local config ---
+.env
+.env.*
+*.pem
+*.key
+
+# --- OS / editors ---
+.DS_Store
+.idea/
+.vscode/
+*.swp
