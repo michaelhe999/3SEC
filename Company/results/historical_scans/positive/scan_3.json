@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "suite_version": "1.0.0",
+  "repo": "/Users/michaelhe/Desktop/CSCode/Classes/CSE 208/3SEC/Company/juice-shop",
+  "commit": "HISTORICAL",
+  "feature_order": [
+    "critical_count",
+    "high_count",
+    "medium_count",
+    "low_count",
+    "exploitable_count",
+    "exposed_count",
+    "fixable_count",
+    "vulnerable_dependencies",
+    "direct_dependencies",
+    "transitive_dependencies",
+    "unpatched_dependencies",
+    "dependency_impact",
+    "secret_count",
+    "production_secret_count",
+    "high_risk_secret_count",
+    "remediated_secret_count",
+    "policy_pass_count",
+    "policy_fail_count",
+    "mandatory_fail_count",
+    "branch_protection_failures",
+    "ci_security_failures"
+  ],
+  "vector": [
+    28,
+    101,
+    203,
+    11,
+    0,
+    221,
+    192,
+    56,
+    14,
+    38,
+    4,
+    0.9312,
+    47,
+    12,
+    2,
+    9,
+    5,
+    6,
+    2,
+    0,
+    22
+  ],
+  "features": {
+    "critical_count": 28,
+    "high_count": 101,
+    "medium_count": 203,
+    "low_count": 11,
+    "exploitable_count": 0,
+    "exposed_count": 221,
+    "fixable_count": 192,
+    "vulnerable_dependencies": 56,
+    "direct_dependencies": 14,
+    "transitive_dependencies": 38,
+    "unpatched_dependencies": 4,
+    "dependency_impact": 0.9312,
+    "secret_count": 47,
+    "production_secret_count": 12,
+    "high_risk_secret_count": 2,
+    "remediated_secret_count": 9,
+    "policy_pass_count": 5,
+    "policy_fail_count": 6,
+    "mandatory_fail_count": 2,
+    "branch_protection_failures": 0,
+    "ci_security_failures": 22
+  },
+  "tool_status": {
+    "semgrep": {
+      "status": "ok",
+      "version": "1.188.0",
+      "seconds": 18.9
+    },
+    "trivy": {
+      "status": "ok",
+      "version": "Version: 0.77.0",
+      "seconds": 0.6
+    },
+    "osv-scanner": {
+      "status": "ok",
+      "version": "osv-scanner version: 2.7.1",
+      "seconds": 7.7
+    },
+    "checkov": {
+      "status": "ok",
+      "version": "3.4.14",
+      "seconds": 5.0
+    },
+    "gitleaks": {
+      "status": "ok",
+      "version": "8.30.1",
+      "seconds": 20.5
+    },
+    "kev": {
+      "status": "ok",
+      "version": "",
+      "seconds": 0.5
+    },
+    "epss": {
+      "status": "ok",
+      "version": "",
+      "seconds": 0.7
+    },
+    "scorecard": {
+      "status": "skipped",
+      "detail": "no GITHUB_TOKEN set; skipping Scorecard"
+    },
+    "github-actions": {
+      "status": "ok",
+      "version": "",
+      "seconds": 3.5
+    }
+  },
+  "degraded_tools": [
+    "scorecard"
+  ],
+  "measured": {
+    "dependencies": true
+  },
+  "policies": {
+    "P01": false,
+    "P02": false,
+    "P03": false,
+    "P04": true,
+    "P05": true,
+    "P06": true,
+    "P07": true,
+    "P08": false,
+    "P09": true,
+    "P10": false,
+    "P11": false,
+    "P12": false
+  },
+  "policies_skipped": [],
+  "ci_lint": [
+    [
+      "ci.yml",
+      "W1-missing-permissions"
+    ],
+    [
+      "ci.yml",
+      "W2-unpinned-actions"
+    ],
+    [
+      "codeql-analysis.yml",
+      "W2-unpinned-actions"
+    ],
+    [
+      "floating-dependency-compatibility.yml",
+      "W1-missing-permissions"
+    ],
+    [
+      "frontend-bundle-analysis.yml",
+      "W1-missing-permissions"
+    ],
+    [
+      "image_actions.yml",
+      "W1-missing-permissions"
+    ],
+    [
+      "image_actions.yml",
+      "W2-unpinned-actions"
+    ],
+    [
+      "lint-fixer.yml",
+      "W1-missing-permissions"
+    ],
+    [
+      "rebase.yml",
+      "W1-missing-permissions"
+    ],
+    [
+      "release.yml",
+      "W1-missing-permissions"
+    ],
+    [
+      "stale.yml",
+      "W1-missing-permissions"
+    ],
+    [
+      "update-challenges-ebook.yml",
+      "W1-missing-permissions"
+    ],
+    [
+      "update-challenges-www-legacy.yml",
+      "W1-missing-permissions"
+    ],
+    [
+      "update-challenges-www.yml",
+      "W1-missing-permissions"
+    ],
+    [
+      "update-news-www-legacy.yml",
+      "W1-missing-permissions"
+    ],
+    [
+      "update-news-www.yml",
+      "W1-missing-permissions"
+    ]
+  ],
+  "unknown_severity_dropped": true
+}

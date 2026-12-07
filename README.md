@@ -20,7 +20,14 @@ Normally, on an actual repository, getting a Github token with read permissions 
 cd "Security Provider/test_suite"
 python -m secsuite ../../Company/juice-shop -o ../../Company/results/juice-shop.json
 ```
-To run with history, such that we can have our simulated history, use this: 
+To run with history, such that we can have our simulated history, use this; this is not complete because most of these tools cannot check the history of repositories: 
 ```bash
 python -m secsuite.history ../../Company/juice-shop -o ../../Company/results/history.json --last 4 --every 100
+```
+Create simulated history; seed is optional
+```bash
+python generate_historical_scans.py \
+    ../../Company/results/juice-shop.json \
+    ../../Company/results/historical_scans \
+    --seed 42
 ```

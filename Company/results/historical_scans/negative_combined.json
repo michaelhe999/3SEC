@@ -1,0 +1,844 @@
+{
+  "schema_version": 1,
+  "suite_version": "1.0.0",
+  "repo": "/Users/michaelhe/Desktop/CSCode/Classes/CSE 208/3SEC/Company/juice-shop",
+  "history_order": "oldest_to_newest",
+  "scans": [
+    {
+      "schema_version": 1,
+      "suite_version": "1.0.0",
+      "repo": "/Users/michaelhe/Desktop/CSCode/Classes/CSE 208/3SEC/Company/juice-shop",
+      "commit": "HISTORICAL",
+      "feature_order": [
+        "critical_count",
+        "high_count",
+        "medium_count",
+        "low_count",
+        "exploitable_count",
+        "exposed_count",
+        "fixable_count",
+        "vulnerable_dependencies",
+        "direct_dependencies",
+        "transitive_dependencies",
+        "unpatched_dependencies",
+        "dependency_impact",
+        "secret_count",
+        "production_secret_count",
+        "high_risk_secret_count",
+        "remediated_secret_count",
+        "policy_pass_count",
+        "policy_fail_count",
+        "mandatory_fail_count",
+        "branch_protection_failures",
+        "ci_security_failures"
+      ],
+      "vector": [
+        14,
+        54,
+        91,
+        5,
+        0,
+        100,
+        87,
+        31,
+        14,
+        38,
+        2,
+        0.4262,
+        24,
+        6,
+        2,
+        20,
+        10,
+        2,
+        0,
+        0,
+        6
+      ],
+      "features": {
+        "critical_count": 14,
+        "high_count": 54,
+        "medium_count": 91,
+        "low_count": 5,
+        "exploitable_count": 0,
+        "exposed_count": 100,
+        "fixable_count": 87,
+        "vulnerable_dependencies": 31,
+        "direct_dependencies": 14,
+        "transitive_dependencies": 38,
+        "unpatched_dependencies": 2,
+        "dependency_impact": 0.4262,
+        "secret_count": 24,
+        "production_secret_count": 6,
+        "high_risk_secret_count": 2,
+        "remediated_secret_count": 20,
+        "policy_pass_count": 10,
+        "policy_fail_count": 2,
+        "mandatory_fail_count": 0,
+        "branch_protection_failures": 0,
+        "ci_security_failures": 6
+      },
+      "tool_status": {
+        "semgrep": {
+          "status": "ok",
+          "version": "1.188.0",
+          "seconds": 18.9
+        },
+        "trivy": {
+          "status": "ok",
+          "version": "Version: 0.77.0",
+          "seconds": 0.6
+        },
+        "osv-scanner": {
+          "status": "ok",
+          "version": "osv-scanner version: 2.7.1",
+          "seconds": 7.7
+        },
+        "checkov": {
+          "status": "ok",
+          "version": "3.4.14",
+          "seconds": 5.0
+        },
+        "gitleaks": {
+          "status": "ok",
+          "version": "8.30.1",
+          "seconds": 20.5
+        },
+        "kev": {
+          "status": "ok",
+          "version": "",
+          "seconds": 0.5
+        },
+        "epss": {
+          "status": "ok",
+          "version": "",
+          "seconds": 0.7
+        },
+        "scorecard": {
+          "status": "skipped",
+          "detail": "no GITHUB_TOKEN set; skipping Scorecard"
+        },
+        "github-actions": {
+          "status": "ok",
+          "version": "",
+          "seconds": 3.5
+        }
+      },
+      "degraded_tools": [
+        "scorecard"
+      ],
+      "measured": {
+        "dependencies": true
+      },
+      "policies": {
+        "P01": true,
+        "P02": true,
+        "P03": true,
+        "P04": true,
+        "P05": true,
+        "P06": true,
+        "P07": true,
+        "P08": false,
+        "P09": true,
+        "P10": true,
+        "P11": false,
+        "P12": true
+      },
+      "policies_skipped": [],
+      "ci_lint": [
+        [
+          "ci.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "ci.yml",
+          "W2-unpinned-actions"
+        ],
+        [
+          "codeql-analysis.yml",
+          "W2-unpinned-actions"
+        ],
+        [
+          "floating-dependency-compatibility.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "frontend-bundle-analysis.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "image_actions.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "image_actions.yml",
+          "W2-unpinned-actions"
+        ],
+        [
+          "lint-fixer.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "rebase.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "release.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "stale.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "update-challenges-ebook.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "update-challenges-www-legacy.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "update-challenges-www.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "update-news-www-legacy.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "update-news-www.yml",
+          "W1-missing-permissions"
+        ]
+      ],
+      "unknown_severity_dropped": true
+    },
+    {
+      "schema_version": 1,
+      "suite_version": "1.0.0",
+      "repo": "/Users/michaelhe/Desktop/CSCode/Classes/CSE 208/3SEC/Company/juice-shop",
+      "commit": "HISTORICAL",
+      "feature_order": [
+        "critical_count",
+        "high_count",
+        "medium_count",
+        "low_count",
+        "exploitable_count",
+        "exposed_count",
+        "fixable_count",
+        "vulnerable_dependencies",
+        "direct_dependencies",
+        "transitive_dependencies",
+        "unpatched_dependencies",
+        "dependency_impact",
+        "secret_count",
+        "production_secret_count",
+        "high_risk_secret_count",
+        "remediated_secret_count",
+        "policy_pass_count",
+        "policy_fail_count",
+        "mandatory_fail_count",
+        "branch_protection_failures",
+        "ci_security_failures"
+      ],
+      "vector": [
+        18,
+        71,
+        121,
+        6,
+        0,
+        144,
+        122,
+        37,
+        14,
+        38,
+        3,
+        0.5616,
+        31,
+        8,
+        3,
+        14,
+        9,
+        4,
+        1,
+        1,
+        10
+      ],
+      "features": {
+        "critical_count": 18,
+        "high_count": 71,
+        "medium_count": 121,
+        "low_count": 6,
+        "exploitable_count": 0,
+        "exposed_count": 144,
+        "fixable_count": 122,
+        "vulnerable_dependencies": 37,
+        "direct_dependencies": 14,
+        "transitive_dependencies": 38,
+        "unpatched_dependencies": 3,
+        "dependency_impact": 0.5616,
+        "secret_count": 31,
+        "production_secret_count": 8,
+        "high_risk_secret_count": 3,
+        "remediated_secret_count": 14,
+        "policy_pass_count": 9,
+        "policy_fail_count": 4,
+        "mandatory_fail_count": 1,
+        "branch_protection_failures": 1,
+        "ci_security_failures": 10
+      },
+      "tool_status": {
+        "semgrep": {
+          "status": "ok",
+          "version": "1.188.0",
+          "seconds": 18.9
+        },
+        "trivy": {
+          "status": "ok",
+          "version": "Version: 0.77.0",
+          "seconds": 0.6
+        },
+        "osv-scanner": {
+          "status": "ok",
+          "version": "osv-scanner version: 2.7.1",
+          "seconds": 7.7
+        },
+        "checkov": {
+          "status": "ok",
+          "version": "3.4.14",
+          "seconds": 5.0
+        },
+        "gitleaks": {
+          "status": "ok",
+          "version": "8.30.1",
+          "seconds": 20.5
+        },
+        "kev": {
+          "status": "ok",
+          "version": "",
+          "seconds": 0.5
+        },
+        "epss": {
+          "status": "ok",
+          "version": "",
+          "seconds": 0.7
+        },
+        "scorecard": {
+          "status": "skipped",
+          "detail": "no GITHUB_TOKEN set; skipping Scorecard"
+        },
+        "github-actions": {
+          "status": "ok",
+          "version": "",
+          "seconds": 3.5
+        }
+      },
+      "degraded_tools": [
+        "scorecard"
+      ],
+      "measured": {
+        "dependencies": true
+      },
+      "policies": {
+        "P01": true,
+        "P02": true,
+        "P03": true,
+        "P04": false,
+        "P05": true,
+        "P06": false,
+        "P07": false,
+        "P08": true,
+        "P09": true,
+        "P10": true,
+        "P11": true,
+        "P12": true
+      },
+      "policies_skipped": [],
+      "ci_lint": [
+        [
+          "ci.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "ci.yml",
+          "W2-unpinned-actions"
+        ],
+        [
+          "codeql-analysis.yml",
+          "W2-unpinned-actions"
+        ],
+        [
+          "floating-dependency-compatibility.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "frontend-bundle-analysis.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "image_actions.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "image_actions.yml",
+          "W2-unpinned-actions"
+        ],
+        [
+          "lint-fixer.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "rebase.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "release.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "stale.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "update-challenges-ebook.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "update-challenges-www-legacy.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "update-challenges-www.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "update-news-www-legacy.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "update-news-www.yml",
+          "W1-missing-permissions"
+        ]
+      ],
+      "unknown_severity_dropped": true
+    },
+    {
+      "schema_version": 1,
+      "suite_version": "1.0.0",
+      "repo": "/Users/michaelhe/Desktop/CSCode/Classes/CSE 208/3SEC/Company/juice-shop",
+      "commit": "HISTORICAL",
+      "feature_order": [
+        "critical_count",
+        "high_count",
+        "medium_count",
+        "low_count",
+        "exploitable_count",
+        "exposed_count",
+        "fixable_count",
+        "vulnerable_dependencies",
+        "direct_dependencies",
+        "transitive_dependencies",
+        "unpatched_dependencies",
+        "dependency_impact",
+        "secret_count",
+        "production_secret_count",
+        "high_risk_secret_count",
+        "remediated_secret_count",
+        "policy_pass_count",
+        "policy_fail_count",
+        "mandatory_fail_count",
+        "branch_protection_failures",
+        "ci_security_failures"
+      ],
+      "vector": [
+        21,
+        87,
+        165,
+        9,
+        0,
+        164,
+        153,
+        42,
+        14,
+        38,
+        4,
+        0.7911,
+        40,
+        9,
+        4,
+        13,
+        7,
+        5,
+        2,
+        0,
+        16
+      ],
+      "features": {
+        "critical_count": 21,
+        "high_count": 87,
+        "medium_count": 165,
+        "low_count": 9,
+        "exploitable_count": 0,
+        "exposed_count": 164,
+        "fixable_count": 153,
+        "vulnerable_dependencies": 42,
+        "direct_dependencies": 14,
+        "transitive_dependencies": 38,
+        "unpatched_dependencies": 4,
+        "dependency_impact": 0.7911,
+        "secret_count": 40,
+        "production_secret_count": 9,
+        "high_risk_secret_count": 4,
+        "remediated_secret_count": 13,
+        "policy_pass_count": 7,
+        "policy_fail_count": 5,
+        "mandatory_fail_count": 2,
+        "branch_protection_failures": 0,
+        "ci_security_failures": 16
+      },
+      "tool_status": {
+        "semgrep": {
+          "status": "ok",
+          "version": "1.188.0",
+          "seconds": 18.9
+        },
+        "trivy": {
+          "status": "ok",
+          "version": "Version: 0.77.0",
+          "seconds": 0.6
+        },
+        "osv-scanner": {
+          "status": "ok",
+          "version": "osv-scanner version: 2.7.1",
+          "seconds": 7.7
+        },
+        "checkov": {
+          "status": "ok",
+          "version": "3.4.14",
+          "seconds": 5.0
+        },
+        "gitleaks": {
+          "status": "ok",
+          "version": "8.30.1",
+          "seconds": 20.5
+        },
+        "kev": {
+          "status": "ok",
+          "version": "",
+          "seconds": 0.5
+        },
+        "epss": {
+          "status": "ok",
+          "version": "",
+          "seconds": 0.7
+        },
+        "scorecard": {
+          "status": "skipped",
+          "detail": "no GITHUB_TOKEN set; skipping Scorecard"
+        },
+        "github-actions": {
+          "status": "ok",
+          "version": "",
+          "seconds": 3.5
+        }
+      },
+      "degraded_tools": [
+        "scorecard"
+      ],
+      "measured": {
+        "dependencies": true
+      },
+      "policies": {
+        "P01": false,
+        "P02": false,
+        "P03": true,
+        "P04": false,
+        "P05": true,
+        "P06": false,
+        "P07": false,
+        "P08": true,
+        "P09": true,
+        "P10": true,
+        "P11": true,
+        "P12": true
+      },
+      "policies_skipped": [],
+      "ci_lint": [
+        [
+          "ci.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "ci.yml",
+          "W2-unpinned-actions"
+        ],
+        [
+          "codeql-analysis.yml",
+          "W2-unpinned-actions"
+        ],
+        [
+          "floating-dependency-compatibility.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "frontend-bundle-analysis.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "image_actions.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "image_actions.yml",
+          "W2-unpinned-actions"
+        ],
+        [
+          "lint-fixer.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "rebase.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "release.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "stale.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "update-challenges-ebook.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "update-challenges-www-legacy.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "update-challenges-www.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "update-news-www-legacy.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "update-news-www.yml",
+          "W1-missing-permissions"
+        ]
+      ],
+      "unknown_severity_dropped": true
+    },
+    {
+      "schema_version": 1,
+      "suite_version": "1.0.0",
+      "repo": "/Users/michaelhe/Desktop/CSCode/Classes/CSE 208/3SEC/Company/juice-shop",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "feature_order": [
+        "critical_count",
+        "high_count",
+        "medium_count",
+        "low_count",
+        "exploitable_count",
+        "exposed_count",
+        "fixable_count",
+        "vulnerable_dependencies",
+        "direct_dependencies",
+        "transitive_dependencies",
+        "unpatched_dependencies",
+        "dependency_impact",
+        "secret_count",
+        "production_secret_count",
+        "high_risk_secret_count",
+        "remediated_secret_count",
+        "policy_pass_count",
+        "policy_fail_count",
+        "mandatory_fail_count",
+        "branch_protection_failures",
+        "ci_security_failures"
+      ],
+      "vector": [
+        25,
+        96,
+        188,
+        10,
+        0,
+        205,
+        181,
+        52,
+        14,
+        38,
+        4,
+        0.8571,
+        44,
+        11,
+        3,
+        10,
+        6,
+        6,
+        2,
+        0,
+        18
+      ],
+      "features": {
+        "critical_count": 25,
+        "high_count": 96,
+        "medium_count": 188,
+        "low_count": 10,
+        "exploitable_count": 0,
+        "exposed_count": 205,
+        "fixable_count": 181,
+        "vulnerable_dependencies": 52,
+        "direct_dependencies": 14,
+        "transitive_dependencies": 38,
+        "unpatched_dependencies": 4,
+        "dependency_impact": 0.8571,
+        "secret_count": 44,
+        "production_secret_count": 11,
+        "high_risk_secret_count": 3,
+        "remediated_secret_count": 10,
+        "policy_pass_count": 6,
+        "policy_fail_count": 6,
+        "mandatory_fail_count": 2,
+        "branch_protection_failures": 0,
+        "ci_security_failures": 18
+      },
+      "tool_status": {
+        "semgrep": {
+          "status": "ok",
+          "version": "1.188.0",
+          "seconds": 18.9
+        },
+        "trivy": {
+          "status": "ok",
+          "version": "Version: 0.77.0",
+          "seconds": 0.6
+        },
+        "osv-scanner": {
+          "status": "ok",
+          "version": "osv-scanner version: 2.7.1",
+          "seconds": 7.7
+        },
+        "checkov": {
+          "status": "ok",
+          "version": "3.4.14",
+          "seconds": 5.0
+        },
+        "gitleaks": {
+          "status": "ok",
+          "version": "8.30.1",
+          "seconds": 20.5
+        },
+        "kev": {
+          "status": "ok",
+          "version": "",
+          "seconds": 0.5
+        },
+        "epss": {
+          "status": "ok",
+          "version": "",
+          "seconds": 0.7
+        },
+        "scorecard": {
+          "status": "skipped",
+          "detail": "no GITHUB_TOKEN set; skipping Scorecard"
+        },
+        "github-actions": {
+          "status": "ok",
+          "version": "",
+          "seconds": 3.5
+        }
+      },
+      "degraded_tools": [
+        "scorecard"
+      ],
+      "measured": {
+        "dependencies": true
+      },
+      "policies": {
+        "P01": false,
+        "P02": false,
+        "P03": true,
+        "P04": true,
+        "P05": false,
+        "P06": true,
+        "P07": true,
+        "P08": false,
+        "P09": false,
+        "P10": true,
+        "P11": true,
+        "P12": false
+      },
+      "policies_skipped": [],
+      "ci_lint": [
+        [
+          "ci.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "ci.yml",
+          "W2-unpinned-actions"
+        ],
+        [
+          "codeql-analysis.yml",
+          "W2-unpinned-actions"
+        ],
+        [
+          "floating-dependency-compatibility.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "frontend-bundle-analysis.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "image_actions.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "image_actions.yml",
+          "W2-unpinned-actions"
+        ],
+        [
+          "lint-fixer.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "rebase.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "release.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "stale.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "update-challenges-ebook.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "update-challenges-www-legacy.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "update-challenges-www.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "update-news-www-legacy.yml",
+          "W1-missing-permissions"
+        ],
+        [
+          "update-news-www.yml",
+          "W1-missing-permissions"
+        ]
+      ],
+      "unknown_severity_dropped": true
+    }
+  ]
+}
