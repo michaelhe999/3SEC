@@ -31,13 +31,17 @@ python generate_historical_scans.py \
     ../../Company/results/historical_scans \
     --seed 42
 ```
+Since these datasets are all based on the same repository, the security risk score for them will be relatively similar. For comparison sake, we create low risk and critical risk datasets.
+```bash
+python gen.py
+```
 To run FHE encryption, ensure these libraries exist, as well as the compiler and build tools:
 ```bash
 brew install cmake libomp nlohmann-json
 clang++ --version
 cmake --version
 ```
-Ensure OpenFHE is built and installed: 
+Ensure OpenFHE is built and installed somewhere on the computer; recommended to cd outside of this Git repo: 
 ```bash
 git clone https://github.com/openfheorg/openfhe-development.git
 cd openfhe-development
@@ -66,4 +70,9 @@ To perform the encrypted evaluation, run
 To view results after decryption, run
 ```bash
 ./build/company_decrypt --all
+```
+To see this results in a more coherent way, use the Security Provider's visualizer: 
+```bash
+cd ../../Security\ Provider/visualize
+python visualizer.py
 ```

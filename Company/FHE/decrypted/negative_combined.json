@@ -22,7 +22,7 @@
     },
     "trends": {
         "branch_protection_failures": {
-            "trend_delta": 0.0,
+            "trend_delta": -0.0,
             "trend_ema": 0.125,
             "trend_ma": 0.25,
             "trend_slope": -0.1
@@ -43,19 +43,19 @@
             "trend_delta": 0.3587,
             "trend_ema": 0.7214,
             "trend_ma": 0.6749,
-            "trend_slope": 0.123
+            "trend_slope": 0.1231
         },
         "direct_dependencies": {
-            "trend_delta": 0.0,
+            "trend_delta": -0.0,
             "trend_ema": 13.125,
             "trend_ma": 14.0,
             "trend_slope": 0.0
         },
         "exploitable_count": {
-            "trend_delta": -0.0,
+            "trend_delta": 0.0,
             "trend_ema": 0.0,
             "trend_ma": -0.0,
-            "trend_slope": 0.0
+            "trend_slope": -0.0
         },
         "exposed_count": {
             "trend_delta": 103.0,
@@ -133,7 +133,7 @@
             "trend_delta": -0.0,
             "trend_ema": 35.625,
             "trend_ma": 38.0,
-            "trend_slope": 0.0
+            "trend_slope": -0.0
         },
         "unpatched_dependencies": {
             "trend_delta": 2.0,

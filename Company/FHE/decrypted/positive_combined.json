@@ -40,12 +40,12 @@
         },
         "dependency_impact": {
             "trend_delta": -0.1429,
-            "trend_ema": 0.8488,
+            "trend_ema": 0.8489,
             "trend_ma": 0.9471,
-            "trend_slope": -0.0497
+            "trend_slope": -0.0498
         },
         "direct_dependencies": {
-            "trend_delta": 0.0,
+            "trend_delta": -0.0,
             "trend_ema": 13.125,
             "trend_ma": 14.0,
             "trend_slope": -0.0

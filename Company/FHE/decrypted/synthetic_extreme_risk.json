@@ -1,0 +1,151 @@
+{
+    "dataset": "synthetic_extreme_risk",
+    "recommendations": [
+        "Prioritize critical vulnerability remediation",
+        "Update vulnerable dependencies",
+        "Improve CI/CD compliance",
+        "Rotate exposed credentials",
+        "Address deteriorating security trends"
+    ],
+    "scalars": {
+        "c_compliance": 0.0,
+        "c_penalty": 0.8499,
+        "d_adjusted": 421.25,
+        "d_risk": 350.0,
+        "r_cross": 1908.2172,
+        "r_total": 5459.0013,
+        "s_risk": 254.0,
+        "score": 0.3124,
+        "t_negative": 96.0776,
+        "v_risk": 2120.0,
+        "v_risk_adjusted": 2735.0
+    },
+    "trends": {
+        "branch_protection_failures": {
+            "trend_delta": 1.0,
+            "trend_ema": 4.5,
+            "trend_ma": 4.5,
+            "trend_slope": 0.4
+        },
+        "ci_security_failures": {
+            "trend_delta": 6.0,
+            "trend_ema": 38.0,
+            "trend_ma": 39.0,
+            "trend_slope": 2.0
+        },
+        "critical_count": {
+            "trend_delta": 8.0,
+            "trend_ema": 54.625,
+            "trend_ma": 56.25,
+            "trend_slope": 2.7
+        },
+        "dependency_impact": {
+            "trend_delta": 0.1,
+            "trend_ema": 0.8656,
+            "trend_ma": 0.9,
+            "trend_slope": 0.03
+        },
+        "direct_dependencies": {
+            "trend_delta": -0.0,
+            "trend_ema": 23.4375,
+            "trend_ma": 25.0,
+            "trend_slope": 0.0
+        },
+        "exploitable_count": {
+            "trend_delta": 2.0,
+            "trend_ema": 7.0,
+            "trend_ma": 7.0,
+            "trend_slope": 0.6
+        },
+        "exposed_count": {
+            "trend_delta": 24.0,
+            "trend_ema": 228.875,
+            "trend_ma": 238.0,
+            "trend_slope": 8.0
+        },
+        "fixable_count": {
+            "trend_delta": 12.0,
+            "trend_ema": 102.25,
+            "trend_ma": 106.0,
+            "trend_slope": 4.0
+        },
+        "high_count": {
+            "trend_delta": 18.0,
+            "trend_ema": 136.875,
+            "trend_ma": 141.5,
+            "trend_slope": 6.0
+        },
+        "high_risk_secret_count": {
+            "trend_delta": 3.0,
+            "trend_ema": 10.5625,
+            "trend_ma": 10.5,
+            "trend_slope": 1.0
+        },
+        "low_count": {
+            "trend_delta": 4.0,
+            "trend_ema": 17.625,
+            "trend_ma": 17.75,
+            "trend_slope": 1.3
+        },
+        "mandatory_fail_count": {
+            "trend_delta": 2.0,
+            "trend_ema": 7.9375,
+            "trend_ma": 8.0,
+            "trend_slope": 0.6
+        },
+        "medium_count": {
+            "trend_delta": 20.0,
+            "trend_ema": 183.25,
+            "trend_ma": 190.5,
+            "trend_slope": 6.6
+        },
+        "policy_fail_count": {
+            "trend_delta": 1.0,
+            "trend_ema": 11.0625,
+            "trend_ma": 11.5,
+            "trend_slope": 0.4
+        },
+        "policy_pass_count": {
+            "trend_delta": -1.0,
+            "trend_ema": 0.1875,
+            "trend_ma": 0.5,
+            "trend_slope": -0.4
+        },
+        "production_secret_count": {
+            "trend_delta": 6.0,
+            "trend_ema": 26.75,
+            "trend_ma": 27.0,
+            "trend_slope": 2.0
+        },
+        "remediated_secret_count": {
+            "trend_delta": -0.0,
+            "trend_ema": 1.875,
+            "trend_ma": 2.0,
+            "trend_slope": -0.0
+        },
+        "secret_count": {
+            "trend_delta": 10.0,
+            "trend_ema": 63.5,
+            "trend_ma": 65.25,
+            "trend_slope": 3.3
+        },
+        "transitive_dependencies": {
+            "trend_delta": -0.0,
+            "trend_ema": 93.75,
+            "trend_ma": 100.0,
+            "trend_slope": 0.0
+        },
+        "unpatched_dependencies": {
+            "trend_delta": 2.0,
+            "trend_ema": 13.5625,
+            "trend_ma": 14.0,
+            "trend_slope": 0.6
+        },
+        "vulnerable_dependencies": {
+            "trend_delta": 10.0,
+            "trend_ema": 81.875,
+            "trend_ma": 84.75,
+            "trend_slope": 3.3
+        }
+    }
+}
