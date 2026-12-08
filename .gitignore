@@ -1,33 +1,160 @@
-# --- Target repos cloned for scanning (they have their own .git) ---
+
+# ============================================================
+# Cloned target repositories
+# ============================================================
+
+# Target repositories cloned for scanning (they have their own .git)
 Company/juice-shop/
 
-# --- Python ---
+
+# ============================================================
+# Build artifacts and compiled binaries
+# ============================================================
+
+# CMake
+**/build/
+**/cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+compile_commands.json
+
+# Compiled files
+*.o
+*.obj
+*.a
+*.lib
+*.dylib
+*.so
+*.dll
+*.exe
+*.out
+
+
+# ============================================================
+# FHE keys, ciphertexts, and generated artifacts
+# ============================================================
+
+# Company-owned cryptographic keys and contexts
+Company/FHE/company_keys/
+
+# Provider evaluation keys, contexts, and encrypted inputs
+Company/FHE/provider_package/
+
+# Encrypted evaluation results
+# Company/FHE/results/
+
+# Decrypted outputs generated locally
+# Company/FHE/decrypted/
+
+# Generic serialized cryptographic material
+*.bin
+*.ciphertext
+*.ct
+
+
+# ============================================================
+# Generated security assessment datasets and reports
+# ============================================================
+
+# Generated historical scan datasets
+# Company/results/historical_scans/
+
+# Generated scan results
+# Company/results/
+
+# Generated reports
+# reports/
+# output/
+# outputs/
+
+# Scanner output formats
+*.sarif
+*.html.report
+gitleaks-report*.json
+osv-report*.json
+trivy-report*.json
+
+
+# ============================================================
+# Python
+# ============================================================
+
 __pycache__/
 *.py[cod]
 .venv/
 venv/
+env/
 *.egg-info/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
 .coverage
+.coverage.*
 htmlcov/
+.tox/
+.nox/
+site-packages/
 
-# --- Tool caches / raw reports (may contain secrets) ---
+
+# ============================================================
+# Security tool caches
+# ============================================================
+
 .semgrep/
 .trivy/
-*.sarif
-gitleaks-report*.json
-osv-report*.json
+.grype/
+.bandit/
+.safety/
 
-# --- Secrets and local config ---
+
+# ============================================================
+# Secrets and local configuration
+# ============================================================
+
 .env
 .env.*
+!.env.example
 *.pem
 *.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+secrets/
+credentials/
+service-account*.json
 
-# --- OS / editors ---
+
+# ============================================================
+# Node.js / frontend
+# ============================================================
+
+node_modules/
+.npm/
+.npx/
+.angular/
+.cache/
+.parcel-cache/
+.vite/
+dist/
+build/
+coverage/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+
+# ============================================================
+# OS and editors
+# ============================================================
+
 .DS_Store
+.AppleDouble
+.LSOverride
 .idea/
 .vscode/
 *.swp
+*.swo
+*~

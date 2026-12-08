@@ -6,55 +6,79 @@ import random
 from pathlib import Path
 
 
+# ---------------------------------------------------------
+# Configuration
+# ---------------------------------------------------------
+
+TRENDS = ("positive", "negative", "neutral")
+
+TREND_KEYS = [
+    "critical_count",
+    "high_count",
+    "medium_count",
+    "low_count",
+    "exploitable_count",
+    "exposed_count",
+    "fixable_count",
+    "vulnerable_dependencies",
+    "unpatched_dependencies",
+    "secret_count",
+    "production_secret_count",
+    "high_risk_secret_count",
+    "ci_security_failures",
+    "branch_protection_failures",
+]
+
+
+# ---------------------------------------------------------
+# Utility functions
+# ---------------------------------------------------------
+
 def scaled_value(value, factor):
     return max(0, round(value * factor))
 
 
-def generate_scan(baseline, changes, rng):
-    """Create a synthetic historical scan."""
-    scan = copy.deepcopy(baseline)
-    scan["commit"] = "HISTORICAL"
-
-    for feature, value in changes.items():
-        scan["features"][feature] = value
-
-    # Rebuild feature vector in the original feature order.
-    scan["vector"] = [
-        scan["features"][feature]
-        for feature in scan["feature_order"]
-    ]
-
-    # Make policy results agree with the pass/fail counts.
-    policy_names = list(scan["policies"].keys())
-    passed = scan["features"]["policy_pass_count"]
-
-    passed_names = set(rng.sample(policy_names, passed))
-
-    scan["policies"] = {
-        name: name in passed_names
-        for name in policy_names
-    }
-
-    return scan
+def random_factor(rng, bounds):
+    return rng.uniform(*bounds)
 
 
-def generate_history(baseline, trend, rng):
-    """
-    Generate three synthetic scans, ordered oldest to newest.
-    The real baseline scan is appended separately.
-    """
-    original = baseline["features"]
+def random_value(rng, bounds):
+    return rng.randint(*bounds)
+
+
+def enforce_trend(value, previous, baseline, trend):
+    """Enforce monotonic trends without crossing the real baseline."""
+
+    if baseline <= 0:
+        return value
 
     if trend == "positive":
-        # Each successive scan has fewer vulnerabilities.
-        profiles = [
+        # Historical values must decrease toward the real scan.
+        value = min(value, previous - 1)
+        return max(baseline + 1, value)
+
+    if trend == "negative":
+        # Historical values must increase toward the real scan.
+        value = max(value, previous + 1)
+        return min(baseline - 1, value)
+
+    return value
+
+
+# ---------------------------------------------------------
+# Historical profiles
+# ---------------------------------------------------------
+
+def get_profiles(trend):
+
+    if trend == "positive":
+        return [
             {
                 "severity": (1.40, 1.65),
                 "dependencies": (1.35, 1.60),
                 "secrets": (1.30, 1.55),
-                "remediated": (0, 4),
+                "remediated": (1, 4),
                 "policy_pass": (2, 4),
-                "policy_fail": (8, 10),
                 "mandatory_fail": (3, 5),
                 "ci_failures": (28, 38),
                 "branch_failures": (2, 4),
@@ -65,7 +89,6 @@ def generate_history(baseline, trend, rng):
                 "secrets": (1.15, 1.28),
                 "remediated": (4, 7),
                 "policy_pass": (3, 5),
-                "policy_fail": (7, 8),
                 "mandatory_fail": (2, 4),
                 "ci_failures": (23, 27),
                 "branch_failures": (1, 2),
@@ -75,24 +98,21 @@ def generate_history(baseline, trend, rng):
                 "dependencies": (1.05, 1.15),
                 "secrets": (1.04, 1.13),
                 "remediated": (7, 9),
-                "policy_pass": (5, 5),
-                "policy_fail": (6, 7),
-                "mandatory_fail": (2, 3),
+                "policy_pass": (5, 6),
+                "mandatory_fail": (1, 3),
                 "ci_failures": (19, 22),
-                "branch_failures": (0, 1),
+                "branch_failures": (1, 2),
             },
         ]
 
-    elif trend == "negative":
-        # Each successive scan has more vulnerabilities.
-        profiles = [
+    if trend == "negative":
+        return [
             {
                 "severity": (0.45, 0.60),
                 "dependencies": (0.45, 0.60),
                 "secrets": (0.45, 0.60),
-                "remediated": (17, 23),
-                "policy_pass": (10, 11),
-                "policy_fail": (1, 2),
+                "remediated": (19, 23),
+                "policy_pass": (9, 11),
                 "mandatory_fail": (0, 1),
                 "ci_failures": (2, 6),
                 "branch_failures": (0, 0),
@@ -103,7 +123,6 @@ def generate_history(baseline, trend, rng):
                 "secrets": (0.62, 0.76),
                 "remediated": (14, 17),
                 "policy_pass": (8, 9),
-                "policy_fail": (3, 4),
                 "mandatory_fail": (1, 2),
                 "ci_failures": (7, 10),
                 "branch_failures": (0, 1),
@@ -114,26 +133,105 @@ def generate_history(baseline, trend, rng):
                 "secrets": (0.80, 0.94),
                 "remediated": (11, 13),
                 "policy_pass": (7, 7),
-                "policy_fail": (5, 5),
                 "mandatory_fail": (2, 2),
                 "ci_failures": (12, 17),
                 "branch_failures": (0, 1),
             },
         ]
 
-    else:
-        raise ValueError(f"Unknown trend: {trend}")
+    if trend == "neutral":
+        return [
+            {
+                "severity": (0.94, 1.06),
+                "dependencies": (0.94, 1.06),
+                "secrets": (0.94, 1.06),
+                "remediated": (8, 12),
+                "policy_pass": (5, 7),
+                "mandatory_fail": (1, 3),
+                "ci_failures": (16, 20),
+                "branch_failures": (0, 1),
+            },
+            {
+                "severity": (0.94, 1.06),
+                "dependencies": (0.94, 1.06),
+                "secrets": (0.94, 1.06),
+                "remediated": (8, 12),
+                "policy_pass": (5, 7),
+                "mandatory_fail": (1, 3),
+                "ci_failures": (16, 20),
+                "branch_failures": (0, 1),
+            },
+            {
+                "severity": (0.94, 1.06),
+                "dependencies": (0.94, 1.06),
+                "secrets": (0.94, 1.06),
+                "remediated": (8, 12),
+                "policy_pass": (5, 7),
+                "mandatory_fail": (1, 3),
+                "ci_failures": (16, 20),
+                "branch_failures": (0, 1),
+            },
+        ]
+
+    raise ValueError(f"Unknown trend: {trend}")
+
+
+# ---------------------------------------------------------
+# Scan generation
+# ---------------------------------------------------------
+
+def generate_scan(baseline, changes, rng):
+
+    scan = copy.deepcopy(baseline)
+
+    scan["commit"] = "HISTORICAL"
+
+    scan["features"].update(changes)
+
+    # Keep the feature vector consistent.
+    scan["vector"] = [
+        scan["features"][feature]
+        for feature in scan["feature_order"]
+    ]
+
+    # Generate policy booleans consistent with pass/fail counts.
+    policy_names = list(scan["policies"].keys())
+    passed_count = scan["features"]["policy_pass_count"]
+
+    passed_names = set(
+        rng.sample(policy_names, passed_count)
+    )
+
+    scan["policies"] = {
+        name: name in passed_names
+        for name in policy_names
+    }
+
+    return scan
+
+
+def generate_history(baseline, trend, rng):
+
+    original = baseline["features"]
+    profiles = get_profiles(trend)
 
     scans = []
     previous = None
 
     for profile in profiles:
+
         changes = {}
 
-        # Severity and exposure metrics.
+        # ---------------------------------------------
+        # Vulnerability severity and exposure
+        # ---------------------------------------------
+
         for severity in ("critical", "high", "medium", "low"):
+
             key = f"{severity}_count"
-            factor = rng.uniform(*profile["severity"])
+
+            factor = random_factor(rng, profile["severity"])
+
             changes[key] = scaled_value(original[key], factor)
 
         for key in (
@@ -141,134 +239,161 @@ def generate_history(baseline, trend, rng):
             "exposed_count",
             "fixable_count",
         ):
-            factor = rng.uniform(*profile["severity"])
+
+            factor = random_factor(rng, profile["severity"])
+
             changes[key] = scaled_value(original[key], factor)
 
-        # Dependency metrics.
+        # ---------------------------------------------
+        # Dependency security
+        # ---------------------------------------------
+
         for key in (
             "vulnerable_dependencies",
             "unpatched_dependencies",
         ):
-            factor = rng.uniform(*profile["dependencies"])
+
+            factor = random_factor(
+                rng,
+                profile["dependencies"]
+            )
+
             changes[key] = scaled_value(original[key], factor)
 
-        factor = rng.uniform(*profile["dependencies"])
+        factor = random_factor(
+            rng,
+            profile["dependencies"]
+        )
+
         changes["dependency_impact"] = round(
             min(1.0, original["dependency_impact"] * factor),
             4
         )
 
-        # Secret metrics.
+        # ---------------------------------------------
+        # Secret detection
+        # ---------------------------------------------
+
         for key in (
             "secret_count",
             "production_secret_count",
             "high_risk_secret_count",
         ):
-            factor = rng.uniform(*profile["secrets"])
+
+            factor = random_factor(rng, profile["secrets"])
+
             changes[key] = scaled_value(original[key], factor)
 
-        # Keep secret counts logically consistent.
-        changes["production_secret_count"] = min(
-            changes["production_secret_count"],
-            changes["secret_count"]
+        # ---------------------------------------------
+        # Policy compliance
+        # ---------------------------------------------
+
+        policy_count = len(baseline["policies"])
+
+        changes["policy_pass_count"] = min(
+            random_value(rng, profile["policy_pass"]),
+            policy_count
         )
 
-        changes["high_risk_secret_count"] = min(
-            changes["high_risk_secret_count"],
-            changes["production_secret_count"]
+        # Ensure pass + fail equals the total policy count.
+        changes["policy_fail_count"] = (
+            policy_count - changes["policy_pass_count"]
         )
 
-        changes["remediated_secret_count"] = min(
-            rng.randint(*profile["remediated"]),
-            changes["secret_count"]
-        )
-
-        # Policy compliance.
-        changes["policy_pass_count"] = rng.randint(
-            *profile["policy_pass"]
-        )
-        changes["policy_fail_count"] = rng.randint(
-            *profile["policy_fail"]
-        )
         changes["mandatory_fail_count"] = min(
-            rng.randint(*profile["mandatory_fail"]),
+            random_value(rng, profile["mandatory_fail"]),
             changes["policy_fail_count"]
         )
 
-        # Branch protection and CI/CD.
-        changes["branch_protection_failures"] = rng.randint(
-            *profile["branch_failures"]
+        # ---------------------------------------------
+        # Remediation
+        # ---------------------------------------------
+
+        changes["remediated_secret_count"] = min(
+            random_value(rng, profile["remediated"]),
+            changes["secret_count"]
         )
-        changes["ci_security_failures"] = rng.randint(
-            *profile["ci_failures"]
+
+        # ---------------------------------------------
+        # CI/CD security
+        # ---------------------------------------------
+
+        changes["ci_security_failures"] = random_value(
+            rng,
+            profile["ci_failures"]
         )
 
-        # Ensure vulnerability counts move consistently over time.
-        # This avoids random values accidentally reversing the trend.
-        trend_keys = [
-            "critical_count",
-            "high_count",
-            "medium_count",
-            "low_count",
-            "exploitable_count",
-            "exposed_count",
-            "fixable_count",
-            "vulnerable_dependencies",
-            "unpatched_dependencies",
-            "secret_count",
-            "production_secret_count",
-            "high_risk_secret_count",
-            "ci_security_failures",
-            "branch_protection_failures",
-        ]
+        changes["branch_protection_failures"] = random_value(
+            rng,
+            profile["branch_failures"]
+        )
 
-        for key in trend_keys:
-            current = changes[key]
+        # ---------------------------------------------
+        # Enforce positive / negative trends
+        # ---------------------------------------------
 
-            if previous is not None:
-                if trend == "positive":
-                    if original[key] > 0:
-                        current = min(current, previous[key] - 1)
-                        current = max(0, current)
-                else:
-                    if original[key] > 0:
-                        current = max(current, previous[key] + 1)
+        if trend != "neutral" and previous is not None:
 
-            changes[key] = current
+            for key in TREND_KEYS:
 
-        # Preserve logical relationships after trend adjustments.
+                if original[key] <= 0:
+                    continue
+
+                changes[key] = enforce_trend(
+                    changes[key],
+                    previous[key],
+                    original[key],
+                    trend
+                )
+
+        # ---------------------------------------------
+        # Preserve logical relationships
+        # ---------------------------------------------
+
         changes["production_secret_count"] = min(
             changes["production_secret_count"],
             changes["secret_count"]
         )
+
         changes["high_risk_secret_count"] = min(
             changes["high_risk_secret_count"],
             changes["production_secret_count"]
         )
+
         changes["fixable_count"] = min(
             changes["fixable_count"],
             changes["exposed_count"]
         )
-
-        # Remediated secrets increase in the positive scenario
-        # and decrease in the negative scenario.
-        if previous is not None:
-            if trend == "positive":
-                changes["remediated_secret_count"] = max(
-                    changes["remediated_secret_count"],
-                    previous["remediated_secret_count"] + 1
-                )
-            else:
-                changes["remediated_secret_count"] = min(
-                    changes["remediated_secret_count"],
-                    previous["remediated_secret_count"] - 1
-                )
 
         changes["remediated_secret_count"] = min(
             changes["remediated_secret_count"],
             changes["secret_count"]
         )
 
+        # Keep remediation direction consistent.
+        if previous is not None:
+
+            if trend == "positive":
+
+                changes["remediated_secret_count"] = max(
+                    changes["remediated_secret_count"],
+                    previous["remediated_secret_count"] + 1
+                )
+
+            elif trend == "negative":
+
+                changes["remediated_secret_count"] = min(
+                    changes["remediated_secret_count"],
+                    previous["remediated_secret_count"] - 1
+                )
+
+        # Ensure remediation does not exceed detected secrets.
+        changes["remediated_secret_count"] = min(
+            changes["remediated_secret_count"],
+            changes["secret_count"]
+        )
+
+        # Generate scan.
         scan = generate_scan(baseline, changes, rng)
 
         scans.append(scan)
@@ -277,17 +402,29 @@ def generate_history(baseline, trend, rng):
     return scans
 
 
-def save_history(baseline, trend, output_dir, rng):
-    historical_scans = generate_history(baseline, trend, rng)
+# ---------------------------------------------------------
+# Output generation
+# ---------------------------------------------------------
 
-    # Append the real scan last, without modifying it.
-    all_scans = historical_scans + [copy.deepcopy(baseline)]
+def save_history(baseline, trend, output_dir, rng):
+
+    historical_scans = generate_history(
+        baseline,
+        trend,
+        rng
+    )
+
+    # The real scan is always the newest scan.
+    all_scans = historical_scans + [
+        copy.deepcopy(baseline)
+    ]
 
     trend_dir = output_dir / trend
     trend_dir.mkdir(parents=True, exist_ok=True)
 
-    # Save the three individual historical scans.
+    # Save individual historical scans.
     for index, scan in enumerate(historical_scans, start=1):
+
         path = trend_dir / f"scan_{index}.json"
 
         with path.open("w") as f:
@@ -295,7 +432,7 @@ def save_history(baseline, trend, output_dir, rng):
 
         print(f"Created: {path}")
 
-    # Combined dataset containing all four scans.
+    # Generate combined dataset.
     combined = {
         "schema_version": baseline["schema_version"],
         "suite_version": baseline["suite_version"],
@@ -311,21 +448,29 @@ def save_history(baseline, trend, output_dir, rng):
 
     print(f"Created: {combined_path}")
 
-    return all_scans
 
+# ---------------------------------------------------------
+# Main
+# ---------------------------------------------------------
 
 def main():
+
     parser = argparse.ArgumentParser(
         description="Generate synthetic historical security scans."
     )
 
-    parser.add_argument("input", help="Path to existing scan JSON")
+    parser.add_argument(
+        "input",
+        help="Path to the existing security scan JSON"
+    )
+
     parser.add_argument(
         "output",
         nargs="?",
         default="historical_scans",
         help="Output directory"
     )
+
     parser.add_argument(
         "--seed",
         type=int,
@@ -343,14 +488,40 @@ def main():
     with input_path.open() as f:
         baseline = json.load(f)
 
-    save_history(baseline, "positive", output_dir, rng)
-    save_history(baseline, "negative", output_dir, rng)
+    # Validate basic schema.
+    required = [
+        "schema_version",
+        "suite_version",
+        "repo",
+        "commit",
+        "feature_order",
+        "features",
+        "vector",
+        "policies",
+    ]
 
-    print("\nSuccessfully generated:")
+    for key in required:
+        if key not in baseline:
+            raise ValueError(f"Missing required scan field: {key}")
+
+    # Generate all three scenarios.
+    for trend in TRENDS:
+
+        print(f"\nGenerating {trend} trend...")
+
+        save_history(
+            baseline,
+            trend,
+            output_dir,
+            rng
+        )
+
+    print("\nGeneration complete!")
+    print("Generated:")
     print("- 3 positive historical scans")
     print("- 3 negative historical scans")
-    print("- 1 positive combined dataset (4 scans)")
-    print("- 1 negative combined dataset (4 scans)")
+    print("- 3 neutral historical scans")
+    print("- 3 combined datasets (4 scans each)")
 
 
 if __name__ == "__main__":

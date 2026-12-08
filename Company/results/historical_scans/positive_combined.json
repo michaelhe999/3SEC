@@ -48,12 +48,12 @@
         60,
         16,
         4,
-        1,
         4,
+        2,
         10,
         5,
-        4,
-        34
+        3,
+        31
       ],
       "features": {
         "critical_count": 39,
@@ -71,12 +71,12 @@
         "secret_count": 60,
         "production_secret_count": 16,
         "high_risk_secret_count": 4,
-        "remediated_secret_count": 1,
-        "policy_pass_count": 4,
+        "remediated_secret_count": 4,
+        "policy_pass_count": 2,
         "policy_fail_count": 10,
         "mandatory_fail_count": 5,
-        "branch_protection_failures": 4,
-        "ci_security_failures": 34
+        "branch_protection_failures": 3,
+        "ci_security_failures": 31
       },
       "tool_status": {
         "semgrep": {
@@ -134,11 +134,11 @@
         "P01": false,
         "P02": false,
         "P03": false,
-        "P04": true,
+        "P04": false,
         "P05": true,
         "P06": false,
         "P07": false,
-        "P08": true,
+        "P08": false,
         "P09": false,
         "P10": true,
         "P11": false,
@@ -256,13 +256,13 @@
         1.0,
         55,
         14,
-        3,
-        7,
+        4,
+        5,
         5,
         7,
         3,
         1,
-        27
+        26
       ],
       "features": {
         "critical_count": 34,
@@ -279,13 +279,13 @@
         "dependency_impact": 1.0,
         "secret_count": 55,
         "production_secret_count": 14,
-        "high_risk_secret_count": 3,
-        "remediated_secret_count": 7,
+        "high_risk_secret_count": 4,
+        "remediated_secret_count": 5,
         "policy_pass_count": 5,
         "policy_fail_count": 7,
         "mandatory_fail_count": 3,
         "branch_protection_failures": 1,
-        "ci_security_failures": 27
+        "ci_security_failures": 26
       },
       "tool_status": {
         "semgrep": {
@@ -348,9 +348,9 @@
         "P06": true,
         "P07": false,
         "P08": false,
-        "P09": false,
+        "P09": true,
         "P10": true,
-        "P11": true,
+        "P11": false,
         "P12": false
       },
       "policies_skipped": [],
@@ -461,17 +461,17 @@
         56,
         14,
         38,
-        4,
+        5,
         0.9312,
         47,
         12,
-        2,
+        4,
         9,
         5,
-        6,
-        2,
-        0,
-        22
+        7,
+        3,
+        1,
+        20
       ],
       "features": {
         "critical_count": 28,
@@ -484,17 +484,17 @@
         "vulnerable_dependencies": 56,
         "direct_dependencies": 14,
         "transitive_dependencies": 38,
-        "unpatched_dependencies": 4,
+        "unpatched_dependencies": 5,
         "dependency_impact": 0.9312,
         "secret_count": 47,
         "production_secret_count": 12,
-        "high_risk_secret_count": 2,
+        "high_risk_secret_count": 4,
         "remediated_secret_count": 9,
         "policy_pass_count": 5,
-        "policy_fail_count": 6,
-        "mandatory_fail_count": 2,
-        "branch_protection_failures": 0,
-        "ci_security_failures": 22
+        "policy_fail_count": 7,
+        "mandatory_fail_count": 3,
+        "branch_protection_failures": 1,
+        "ci_security_failures": 20
       },
       "tool_status": {
         "semgrep": {
@@ -551,13 +551,13 @@
       "policies": {
         "P01": false,
         "P02": false,
-        "P03": false,
+        "P03": true,
         "P04": true,
         "P05": true,
-        "P06": true,
+        "P06": false,
         "P07": true,
-        "P08": false,
-        "P09": true,
+        "P08": true,
+        "P09": false,
         "P10": false,
         "P11": false,
         "P12": false

@@ -31,3 +31,39 @@ python generate_historical_scans.py \
     ../../Company/results/historical_scans \
     --seed 42
 ```
+To run FHE encryption, ensure these libraries exist, as well as the compiler and build tools:
+```bash
+brew install cmake libomp nlohmann-json
+clang++ --version
+cmake --version
+```
+Ensure OpenFHE is built and installed: 
+```bash
+git clone https://github.com/openfheorg/openfhe-development.git
+cd openfhe-development
+mkdir build
+cd build
+cmake .. \
+  -DBUILD_UNITTESTS=OFF \
+  -DBUILD_EXAMPLES=OFF \
+  -DBUILD_BENCHMARKS=OFF
+make -j4
+sudo make install
+```
+Build then compile the FHE tools: 
+```bash
+cmake -S . -B build \ -DCMAKE_PREFIX_PATH="/usr/local;/opt/homebrew"
+cmake --build build -j4
+```
+Finally encrypt: 
+```bash
+./build/company_encrypt --all
+```
+To perform the encrypted evaluation, run 
+```bash
+./build/provider_evaluate --all
+```
+To view results after decryption, run
+```bash
+./build/company_decrypt --all
+```

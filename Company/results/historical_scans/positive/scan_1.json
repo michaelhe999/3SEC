@@ -42,12 +42,12 @@
     60,
     16,
     4,
-    1,
     4,
+    2,
     10,
     5,
-    4,
-    34
+    3,
+    31
   ],
   "features": {
     "critical_count": 39,
@@ -65,12 +65,12 @@
     "secret_count": 60,
     "production_secret_count": 16,
     "high_risk_secret_count": 4,
-    "remediated_secret_count": 1,
-    "policy_pass_count": 4,
+    "remediated_secret_count": 4,
+    "policy_pass_count": 2,
     "policy_fail_count": 10,
     "mandatory_fail_count": 5,
-    "branch_protection_failures": 4,
-    "ci_security_failures": 34
+    "branch_protection_failures": 3,
+    "ci_security_failures": 31
   },
   "tool_status": {
     "semgrep": {
@@ -128,11 +128,11 @@
     "P01": false,
     "P02": false,
     "P03": false,
-    "P04": true,
+    "P04": false,
     "P05": true,
     "P06": false,
     "P07": false,
-    "P08": true,
+    "P08": false,
     "P09": false,
     "P10": true,
     "P11": false,
