@@ -28,6 +28,10 @@ R_MAX = 5000.0         # R_total at which the score reaches 0
 K_COMPLIANCE = 50.0    # R_C = K * ((1 - compliance) + penalty)
 K_TREND = 0.5          # R_T = K * T_negative
 
+# Reference "worst case" values behind the normalised 0-100 scores (cfg::NORM_* in schema.h).
+NORM_REF = {"v_risk_score": 3000, "v_risk_adjusted_score": 4000, "d_risk_score": 500,
+            "d_adjusted_score": 500, "r_cross_score": 2500}
+
 # The five recommendation flags: (text, label, max, threshold). Same thresholds
 # as cfg::FLAGS in schema.h, so the meters show why a recommendation fired.
 RECOMMENDATIONS = [
@@ -301,6 +305,10 @@ header p{margin:4px 0 0;color:var(--muted)}
 .metric .l{font-size:12.5px;color:var(--muted)}
 .metric .v{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
 .metric .d{font-size:12px;color:var(--muted)}
+.nscore{margin-top:8px;font-size:12.5px;color:var(--muted)}
+.nscore b{color:var(--text);font-size:14px}.nscore i{font-style:normal;margin-left:4px}
+.nbar{height:6px;border-radius:4px;background:var(--track);margin-top:4px;overflow:hidden}
+.nbar>div{height:100%;border-radius:4px}
 .tablewrap{overflow-x:auto}
 table.trends{width:100%;border-collapse:collapse;font-size:14px}
 .trends th,.trends td{padding:7px 10px;border-bottom:1px solid var(--border);text-align:left;white-space:nowrap}
@@ -338,9 +346,17 @@ def page(title, body):
             f'<body><div class="wrap">{body}</div></body></html>')
 
 
-def metric(label, value, desc=""):
+def metric(label, value, desc="", score=None, ref=None):
+    chip = ""
+    if score is not None:
+        sc = clamp(score, 0, 100)
+        band, color = band_for(sc)
+        tip = f"0 = at or beyond {num(ref, 0)}; 100 = no risk" if ref else ""
+        chip = (f'<div class="nscore" title="{esc(tip)}"><span><b>{sc:.0f}</b>/100 '
+                f'<i>{esc(band)}</i></span><div class="nbar"><div style="width:{sc:.1f}%;'
+                f'background:{color}"></div></div></div>')
     return (f'<div class="metric"><div class="l">{esc(label)}</div>'
-            f'<div class="v">{value}</div><div class="d">{esc(desc)}</div></div>')
+            f'<div class="v">{value}</div><div class="d">{esc(desc)}</div>{chip}</div>')
 
 
 def build_report(name, data):
@@ -393,20 +409,29 @@ def build_report(name, data):
             f'encrypted flag switches on.</p></section>')
 
     # ---- metric cards
+    def sc(key):
+        """kwargs for metric(): the normalised score, if the provider produced it."""
+        return {"score": s[key], "ref": NORM_REF[key]} if s.get(key) is not None else {}
+
     comp = s.get("c_compliance")
     comp_txt = f"{comp * 100:.0f}%" if comp is not None else "\u2014"
     cards = "".join([
-        metric("Vulnerability risk", num(s.get("v_risk")), "10\u00b7crit + 6\u00b7high + 3\u00b7med + low"),
-        metric("Exposure-adjusted (V\u2032)", num(s.get("v_risk_adjusted")), "adds exposure & exploitability"),
-        metric("Dependency risk", num(s.get("d_risk")), "3\u00b7direct + 2\u00b7transitive + 5\u00b7unpatched"),
-        metric("Dependency adjusted", num(s.get("d_adjusted")), "adds impact \u00d7 unpatched"),
+        metric("Vulnerability risk", num(s.get("v_risk")), "10\u00b7crit + 6\u00b7high + 3\u00b7med + low", **sc("v_risk_score")),
+        metric("Exposure-adjusted (V\u2032)", num(s.get("v_risk_adjusted")), "adds exposure & exploitability", **sc("v_risk_adjusted_score")),
+        metric("Dependency risk", num(s.get("d_risk")), "3\u00b7direct + 2\u00b7transitive + 5\u00b7unpatched", **sc("d_risk_score")),
+        metric("Dependency adjusted", num(s.get("d_adjusted")), "adds impact \u00d7 unpatched", **sc("d_adjusted_score")),
         metric("Policy compliance", comp_txt, "share of policies passing"),
         metric("Compliance penalty", num(s.get("c_penalty")), "weighted failures, 0 (none) to 1"),
         metric("Secret risk", num(s.get("s_risk")), "open, production & high-risk secrets"),
         metric("Negative trend", num(s.get("t_negative")), "0 = improving or flat"),
-        metric("Cross-category risk", num(s.get("r_cross")), "risks that compound each other"),
+        metric("Cross-category risk", num(s.get("r_cross")), "risks that compound each other", **sc("r_cross_score")),
     ])
-    metrics = f'<section class="card s6"><h2>Key metrics</h2><div class="metrics">{cards}</div></section>'
+    has_scores = any(s.get(k) is not None for k in NORM_REF)
+    score_note = ('<p class="note">The 0\u2013100 bars rescale raw risk numbers so they are easy to judge: '
+                  '100 means no risk, 0 means at or beyond a reference worst case (hover for the value). '
+                  'Raw numbers are unchanged.</p>') if has_scores else ""
+    metrics = (f'<section class="card s6"><h2>Key metrics</h2><div class="metrics">{cards}</div>'
+               f'{score_note}</section>')
 
     head = (f'<header><h1>{esc(name)}</h1><p>Security assessment decrypted from FHE results'
             f' \u00b7 generated {datetime.now():%Y-%m-%d %H:%M}</p>'
