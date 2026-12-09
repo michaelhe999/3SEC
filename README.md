@@ -1,3 +1,4 @@
+To start, install the security tools need for the scan:
 ```bash
 cd Security\ Provider/test_suite
 python3 -m venv .venv

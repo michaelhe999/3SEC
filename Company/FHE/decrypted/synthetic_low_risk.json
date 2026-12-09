@@ -5,18 +5,23 @@
         "c_compliance": 1.0,
         "c_penalty": 0.0151,
         "d_adjusted": 48.0,
+        "d_adjusted_score": 90.169,
         "d_risk": 48.0,
+        "d_risk_score": 90.169,
         "r_cross": 1.7552,
-        "r_total": 62.8643,
-        "s_risk": -0.0,
-        "score": 99.1464,
-        "t_negative": -11.2919,
+        "r_cross_score": 99.9507,
+        "r_total": 70.5603,
+        "s_risk": 0.0,
+        "score": 99.0218,
+        "t_negative": 4.1001,
         "v_risk": 18.0,
-        "v_risk_adjusted": 18.0
+        "v_risk_adjusted": 18.0,
+        "v_risk_adjusted_score": 99.725,
+        "v_risk_score": 99.6274
     },
     "trends": {
         "branch_protection_failures": {
-            "trend_delta": 0.0,
+            "trend_delta": -0.0,
             "trend_ema": -0.0,
             "trend_ma": -0.0,
             "trend_slope": 0.0
@@ -35,21 +40,21 @@
         },
         "dependency_impact": {
             "trend_delta": 0.0,
-            "trend_ema": 0.0,
+            "trend_ema": -0.0,
             "trend_ma": 0.0,
-            "trend_slope": 0.0
+            "trend_slope": -0.0
         },
         "direct_dependencies": {
-            "trend_delta": 0.0,
+            "trend_delta": -0.0,
             "trend_ema": 7.5,
             "trend_ma": 8.0,
-            "trend_slope": 0.0
+            "trend_slope": -0.0
         },
         "exploitable_count": {
             "trend_delta": -0.0,
             "trend_ema": -0.0,
             "trend_ma": -0.0,
-            "trend_slope": -0.0
+            "trend_slope": 0.0
         },
         "exposed_count": {
             "trend_delta": -4.0,
@@ -70,7 +75,7 @@
             "trend_slope": -2.0
         },
         "high_risk_secret_count": {
-            "trend_delta": -0.0,
+            "trend_delta": 0.0,
             "trend_ema": 0.0,
             "trend_ma": 0.0,
             "trend_slope": 0.0
@@ -84,7 +89,7 @@
         "mandatory_fail_count": {
             "trend_delta": -0.0,
             "trend_ema": -0.0,
-            "trend_ma": 0.0,
+            "trend_ma": -0.0,
             "trend_slope": -0.0
         },
         "medium_count": {
@@ -106,10 +111,10 @@
             "trend_slope": 0.7
         },
         "production_secret_count": {
-            "trend_delta": 0.0,
+            "trend_delta": -0.0,
             "trend_ema": -0.0,
             "trend_ma": -0.0,
-            "trend_slope": -0.0
+            "trend_slope": 0.0
         },
         "remediated_secret_count": {
             "trend_delta": -3.0,
@@ -131,8 +136,8 @@
         },
         "unpatched_dependencies": {
             "trend_delta": -0.0,
-            "trend_ema": 0.0,
-            "trend_ma": 0.0,
+            "trend_ema": -0.0,
+            "trend_ma": -0.0,
             "trend_slope": 0.0
         },
         "vulnerable_dependencies": {

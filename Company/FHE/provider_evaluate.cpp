@@ -99,14 +99,12 @@ CT clip01(const CC& cc, const CT& x) {
                   -0.25, 1.25, cfg::CLIP01_DEGREE);
 }
 
-// smooth ReLU: 0.5 * (x + sqrt(x^2 + eps)), shifted so f(0) = 0
+// smooth ReLU: 0.5 * (x + sqrt(x^2 + eps)). Always >= 0 (so "negative trend" can
+// never go below zero); a flat trend reads as +0.5*sqrt(eps) = +RELU_SMOOTH*range/2.
 CT softRelu(const CC& cc, const CT& x) {
     const double eps = std::pow(cfg::RELU_SMOOTH * cfg::TREND_RANGE, 2);
-    const double shift = 0.5 * std::sqrt(eps);
     return approx(cc, x,
-                  [eps, shift](double v) {
-                      return 0.5 * (v + std::sqrt(v * v + eps)) - shift;
-                  },
+                  [eps](double v) { return 0.5 * (v + std::sqrt(v * v + eps)); },
                   -cfg::TREND_RANGE, cfg::TREND_RANGE, cfg::RELU_DEGREE);
 }
 
@@ -119,6 +117,16 @@ CT finalScore(const CC& cc, const CT& rTotal) {
                       return 100.0 * (1.0 - std::min(std::max(r / rmax, 0.0), 1.0));
                   },
                   -0.25 * rmax, 1.25 * rmax, cfg::SCORE_DEGREE);
+}
+
+// Generic 0-100 view of a "higher = worse" quantity: 100 * (1 - clip(x / maxValue, 0, 1)).
+// Same construction as finalScore; the input must lie in [-0.25, 1.25] * maxValue.
+CT toScore100(const CC& cc, const CT& x, double maxValue) {
+    return approx(cc, x,
+                  [maxValue](double v) {
+                      return 100.0 * (1.0 - std::min(std::max(v / maxValue, 0.0), 1.0));
+                  },
+                  -0.25 * maxValue, 1.25 * maxValue, cfg::NORM_DEGREE);
 }
 
 // Soft threshold: sigmoid(steepness * (x - t) / maxValue), domain padded around [0, maxValue].
@@ -171,34 +179,55 @@ Weights trendWeights() {
 // Key / data loading
 // ===========================================================================
 
+// Runs one load step and, on failure, reports WHICH file failed and its size on
+// disk (a truncated file is the usual cause of "Failed to read N bytes").
+template <typename F>
+void loadStep(const fs::path& path, F&& load) {
+    if (!fs::exists(path))
+        throw std::runtime_error("Missing file: " + path.string());
+    try {
+        if (!load())
+            throw std::runtime_error("deserialization returned false");
+    } catch (const std::exception& e) {
+        throw std::runtime_error(
+            "Failed loading " + path.string() + " (" +
+            std::to_string(fs::file_size(path)) + " bytes on disk): " + e.what() +
+            "\nThe file is probably truncated: delete company_keys/ and "
+            "provider_package/ and rerun company_encrypt, checking that it "
+            "finishes and that the disk has space.");
+    }
+}
+
 CC loadProviderContext() {
     const fs::path shared = PROVIDER_DIR / "shared";
     CC cc;
 
-    if (!Serial::DeserializeFromFile((shared / "crypto_context.bin").string(),
-                                     cc, SerType::BINARY))
-        throw std::runtime_error("Could not load crypto context");
+    loadStep(shared / "crypto_context.bin", [&] {
+        return Serial::DeserializeFromFile(
+            (shared / "crypto_context.bin").string(), cc, SerType::BINARY);
+    });
 
-    {
+    loadStep(shared / "eval_mult_keys.bin", [&] {
         std::ifstream f(shared / "eval_mult_keys.bin", std::ios::binary);
-        if (!f.is_open() || !cc->DeserializeEvalMultKey(f, SerType::BINARY))
-            throw std::runtime_error("Could not load multiplication keys");
-    }
-    {
+        return f.is_open() && cc->DeserializeEvalMultKey(f, SerType::BINARY);
+    });
+
+    loadStep(shared / "eval_rotation_keys.bin", [&] {
         std::ifstream f(shared / "eval_rotation_keys.bin", std::ios::binary);
-        if (!f.is_open() ||
-            !CryptoContextImpl<DCRTPoly>::DeserializeEvalAutomorphismKey(
-                f, SerType::BINARY))
-            throw std::runtime_error("Could not load rotation/sum keys");
-    }
+        return f.is_open() &&
+               CryptoContextImpl<DCRTPoly>::DeserializeEvalAutomorphismKey(
+                   f, SerType::BINARY);
+    });
+
     return cc;
 }
 
 CT loadCiphertext(const fs::path& datasetDir) {
     CT ct;
-    if (!Serial::DeserializeFromFile((datasetDir / "ciphertext.bin").string(),
-                                     ct, SerType::BINARY))
-        throw std::runtime_error("Could not load ciphertext in " + datasetDir.string());
+    const fs::path path = datasetDir / "ciphertext.bin";
+    loadStep(path, [&] {
+        return Serial::DeserializeFromFile(path.string(), ct, SerType::BINARY);
+    });
     return ct;
 }
 
@@ -226,6 +255,8 @@ std::vector<std::pair<std::string, CT>> evaluate(const CC& cc, const CT& data) {
                      extract(cc, data, V_EXPOSED)));
     emit("v_risk", vRisk);
     emit("v_risk_adjusted", vRiskAdj);
+    emit("v_risk_score", toScore100(cc, vRisk, cfg::NORM_V_RISK_MAX));
+    emit("v_risk_adjusted_score", toScore100(cc, vRiskAdj, cfg::NORM_V_ADJ_MAX));
 
     // ---------------- B. Dependency risk ----------------
     std::cout << "B. Dependency risk\n";
@@ -236,6 +267,8 @@ std::vector<std::pair<std::string, CT>> evaluate(const CC& cc, const CT& data) {
                      extract(cc, data, D_UNPATCHED)));
     emit("d_risk", dRisk);
     emit("d_adjusted", dAdj);
+    emit("d_risk_score", toScore100(cc, dRisk, cfg::NORM_D_RISK_MAX));
+    emit("d_adjusted_score", toScore100(cc, dAdj, cfg::NORM_D_ADJ_MAX));
 
     // ---------------- C. Compliance ----------------
     std::cout << "C. Compliance\n";
@@ -295,6 +328,7 @@ std::vector<std::pair<std::string, CT>> evaluate(const CC& cc, const CT& data) {
     CT cross3 = cc->EvalMult(weightedSum(cc, data, scaled(secretWeights(), cfg::BETA3)), tNeg);
     CT rCross = cc->EvalAdd(cc->EvalAdd(cross1, cross2), cross3);
     emit("r_cross", rCross);
+    emit("r_cross_score", toScore100(cc, rCross, cfg::NORM_CROSS_MAX));
 
     // ---------------- F. Total and score ----------------
     std::cout << "F. Total score\n";

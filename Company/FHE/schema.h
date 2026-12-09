@@ -103,9 +103,9 @@ inline constexpr double W_SCOUNT = 1, W_SREMEDIATED = -1, W_SPROD = 3, W_SHIGH =
 inline constexpr double ALPHA_EMA = 0.5;
 //    Slope of the weighted risk functional (risk points per period) must lie in
 //    [-TREND_RANGE, TREND_RANGE]. Your data's slope is about -250. T_negative =
-//    smooth ReLU of the slope; expect +-10 error on this range when improving.
+//    smooth ReLU of the slope (always >= 0; a flat trend reads about +12).
 inline constexpr double   TREND_RANGE  = 500.0;
-inline constexpr double   RELU_SMOOTH  = 0.1;      // eps = (RELU_SMOOTH*range)^2
+inline constexpr double   RELU_SMOOTH  = 0.05;     // eps = (RELU_SMOOTH*range)^2
 inline constexpr uint32_t RELU_DEGREE  = 27;
 
 // E. Cross-category
@@ -118,6 +118,16 @@ inline constexpr double K_COMPLIANCE = 50.0;   // R_C = K * ((1 - C) + C_penalty
 inline constexpr double K_TREND      = 0.5;    // R_T = K * T_negative
 inline constexpr double R_MAX        = 5000.0; // R_total at which Score hits 0
 inline constexpr uint32_t SCORE_DEGREE = 27;   // 14..27 -> depth 6
+
+// Normalised 0-100 scores for readability (same convention as Score: 100 = best).
+// score = 100 * (1 - clip(x / MAX, 0, 1)), so MAX is the raw value at which you want
+// the score to hit 0. These are display scales only; raw values are unchanged.
+inline constexpr double NORM_V_RISK_MAX = 3000.0;   // V_risk
+inline constexpr double NORM_V_ADJ_MAX  = 4000.0;   // V'
+inline constexpr double NORM_D_RISK_MAX = 500.0;    // D_risk
+inline constexpr double NORM_D_ADJ_MAX  = 500.0;    // D_adjusted
+inline constexpr double NORM_CROSS_MAX  = 2500.0;   // R_cross
+inline constexpr uint32_t NORM_DEGREE   = 27;       // 14..27 -> depth 6
 
 // Recommendation flags (soft step: sigmoid, client thresholds at 0.5)
 inline constexpr double    FLAG_STEEPNESS = 12.0;  // in units of the input range
@@ -155,6 +165,12 @@ inline const std::vector<ResultSpec> SCALAR_RESULTS = {
     { "r_cross",         "R_cross"           },
     { "r_total",         "R_total"           },
     { "score",           "Score (0-100)"     },
+    // Normalised 0-100 views (100 = best) of the raw numbers above
+    { "v_risk_score",          "V_risk score"       },
+    { "v_risk_adjusted_score", "V_risk' score"      },
+    { "d_risk_score",          "D_risk score"       },
+    { "d_adjusted_score",      "D_adjusted score"   },
+    { "r_cross_score",         "R_cross score"      },
 };
 
 // Packed vectors: slot i (0..20) is the statistic of feature i across the four scans.

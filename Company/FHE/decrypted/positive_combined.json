@@ -10,14 +10,19 @@
         "c_compliance": 0.5,
         "c_penalty": 0.2998,
         "d_adjusted": 155.142,
+        "d_adjusted_score": 69.005,
         "d_risk": 138.0,
-        "r_cross": 407.69,
-        "r_total": 2338.7091,
+        "d_risk_score": 72.3609,
+        "r_cross": 428.8375,
+        "r_cross_score": 82.9753,
+        "r_total": 2371.476,
         "s_risk": 91.0,
-        "score": 53.2286,
-        "t_negative": -22.7231,
+        "score": 52.574,
+        "t_negative": 0.5158,
         "v_risk": 1400.0,
-        "v_risk_adjusted": 1656.25
+        "v_risk_adjusted": 1656.25,
+        "v_risk_adjusted_score": 58.5727,
+        "v_risk_score": 53.3359
     },
     "trends": {
         "branch_protection_failures": {
@@ -40,7 +45,7 @@
         },
         "dependency_impact": {
             "trend_delta": -0.1429,
-            "trend_ema": 0.8489,
+            "trend_ema": 0.8488,
             "trend_ma": 0.9471,
             "trend_slope": -0.0498
         },
@@ -51,8 +56,8 @@
             "trend_slope": -0.0
         },
         "exploitable_count": {
-            "trend_delta": -0.0,
-            "trend_ema": 0.0,
+            "trend_delta": 0.0,
+            "trend_ema": -0.0,
             "trend_ma": 0.0,
             "trend_slope": -0.0
         },
@@ -129,10 +134,10 @@
             "trend_slope": -5.6
         },
         "transitive_dependencies": {
-            "trend_delta": 0.0,
+            "trend_delta": -0.0,
             "trend_ema": 35.625,
             "trend_ma": 38.0,
-            "trend_slope": 0.0
+            "trend_slope": -0.0
         },
         "unpatched_dependencies": {
             "trend_delta": -2.0,
